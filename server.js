@@ -1,4 +1,3 @@
-console.log(">>> I AM RUNNING THIS server.js <<<");
 
 require("dotenv").config();
 
@@ -15,17 +14,6 @@ const db = require("./db");
 const app = express();
 app.use(express.static(path.join(__dirname, "public")));
 
-// debug runtime info
-const publicPath = path.join(__dirname, "public");
-console.log("STATIC FILES DIRECTORY:", publicPath);
-
-if (fs.existsSync(publicPath)) {
-  console.log("FILES IN PUBLIC AT RUNTIME:", fs.readdirSync(publicPath));
-} else {
-  console.log("PUBLIC FOLDER DOES NOT EXIST AT RUNTIME");
-}
-
-console.log("PROCESS.CWD:", process.cwd());
 
 // security headers
 app.use(
@@ -58,7 +46,7 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: false,
+      secure: true ,
       maxAge: 1000 * 60 * 60 * 2,
     },
   })
