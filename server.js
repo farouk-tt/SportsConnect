@@ -1,4 +1,4 @@
-// server.js
+
 require("dotenv").config();
 
 const express = require("express");
@@ -8,7 +8,7 @@ const path = require("path");
 
 const authRoutes = require("./routes/auth");
 const authRequired = require("./middleware/authRequired");
-const db = require("./db"); // initializes DB, creates tables, etc.
+const db = require("./db"); // initializes db
 
 const app = express();
 
@@ -36,21 +36,21 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      httpOnly: true, // no JS access -> helps stop XSS from stealing session
-      sameSite: "lax", // CSRF protection-ish
-      secure: false, // set true ONLY behind HTTPS in prod
+      httpOnly: true, // no js access -> helps stop xss from stealing session
+      sameSite: "lax", // csrf protection
+      secure: false, // set true behind https in prod
       maxAge: 1000 * 60 * 60 * 2, // 2 hours
     },
   }),
 );
 
-// So we can serve our static html files in /views if needed
+// serve our static html files in /views
 app.use("/static", express.static(path.join(__dirname, "views")));
 
-// Mount /auth routes
+// mount /auth routes
 app.use("/auth", authRoutes);
 
-// Dashboard (protected)
+// dashboard (protected)
 app.get("/dashboard", authRequired, (req, res) => {
   const username = req.session.username || "Unknown";
 
@@ -81,7 +81,7 @@ app.get("/dashboard", authRequired, (req, res) => {
   `);
 });
 
-// Root redirect logic
+
 app.get("/", (req, res) => {
   if (req.session && req.session.userId) {
     return res.redirect("/dashboard");
@@ -89,7 +89,7 @@ app.get("/", (req, res) => {
   return res.redirect("/auth/login");
 });
 
-// Start server
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`server listening on http://localhost:${PORT}`);

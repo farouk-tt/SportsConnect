@@ -1,4 +1,4 @@
-// middleware/authRequired.js
+
 function authRequired(req, res, next) {
   if (req.session && req.session.userId) {
     return next();

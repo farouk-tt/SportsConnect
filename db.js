@@ -1,8 +1,8 @@
-// db.js
+
 const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
 
-// create/open database file in project folder
+// create or open database file in project folder
 const dbPath = path.join(__dirname, "app.db");
 const db = new sqlite3.Database(dbPath);
 

@@ -1,4 +1,4 @@
-// routes/auth.js
+
 const express = require("express");
 const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
@@ -8,10 +8,10 @@ const db = require("../db");
 
 const router = express.Router();
 
-// absolute-safe path to views directory
+// path to views directory
 const viewsPath = path.join(__dirname, "..", "views");
 
-// Rate limiting for brute force protection
+// rate limit for brute force protection
 const authLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
   max: 10, // 10 attempts/min/IP
@@ -32,21 +32,15 @@ router.get("/register", (req, res) => {
 router.post(
   "/register",
   authLimiter,
-  body("username")
-    .trim()
-    .isLength({ min: 3, max: 20 })
-    .withMessage("Username must be 3-20 characters.")
-    .escape(),
-  body("password")
-    .isLength({ min: 8 })
-    .withMessage("Password must be at least 8 characters long."),
+  body("username").trim().isLength({ min: 3, max: 20 }).withMessage("Username must be 3-20 characters.").escape(),
+  body("password").isLength({ min: 8 }).withMessage("Password must be at least 8 characters long."),
   async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).send(
         `<h1>Registration Error</h1>
-           <pre>${JSON.stringify(errors.array(), null, 2)}</pre>
-           <a href="/auth/register">Back</a>`,
+          <pre>${JSON.stringify(errors.array(), null, 2)}</pre>
+          <a href="/auth/register">Back</a>`,
       );
     }
 
@@ -65,8 +59,8 @@ router.post(
             if (err.message.includes("UNIQUE")) {
               return res.status(400).send(
                 `<h1>Registration Error</h1>
-                   <p>Username already taken.</p>
-                   <a href="/auth/register">Back</a>`,
+                  <p>Username already taken.</p>
+                  <a href="/auth/register">Back</a>`,
               );
             }
             console.error("DB insert error:", err);
@@ -98,8 +92,8 @@ router.post(
     if (!errors.isEmpty()) {
       return res.status(400).send(
         `<h1>Login Error</h1>
-           <pre>${JSON.stringify(errors.array(), null, 2)}</pre>
-           <a href="/auth/login">Back</a>`,
+          <pre>${JSON.stringify(errors.array(), null, 2)}</pre>
+          <a href="/auth/login">Back</a>`,
       );
     }
 
@@ -117,8 +111,8 @@ router.post(
         if (!row) {
           return res.status(401).send(
             `<h1>Unauthorized</h1>
-               <p>Invalid username or password.</p>
-               <a href="/auth/login">Back</a>`,
+              <p>Invalid username or password.</p>
+              <a href="/auth/login">Back</a>`,
           );
         }
 
@@ -126,8 +120,8 @@ router.post(
         if (!ok) {
           return res.status(401).send(
             `<h1>Unauthorized</h1>
-               <p>Invalid username or password.</p>
-               <a href="/auth/login">Back</a>`,
+              <p>Invalid username or password.</p>
+              <a href="/auth/login">Back</a>`,
           );
         }
 
