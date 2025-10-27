@@ -1,14 +1,10 @@
-
 const express = require("express");
 const bcrypt = require("bcrypt");
-import * as bcrypt from 'bcrypt';
 const { body, validationResult } = require("express-validator");
 const rateLimit = require("express-rate-limit");
 const db = require("../db");
 
 const router = express.Router();
-
-
 
 // login ratelimit
 const authLimiter = rateLimit({
@@ -19,19 +15,19 @@ const authLimiter = rateLimit({
 
 
 // get /login page
-router.get("/login", (req, res) => {
-    res.sendFile("login.html", { root: "views"});
+router.get("/auth/login", (req, res) => {
+    res.sendFile("login.html", { root: "c:/Users/farouk/projects/trying_again/views" });
 });
 
 
 // get /register page
 router.get("/register", (req, res) => {
-    res.sendFile("register.html", { root: "views"});
+    res.sendFile("register.html", { root: "c:/Users/farouk/projects/trying_again/views" });
 });
 
 
 // register post
-router.post("/register",authLimiter,
+router.post("/auth/register", authLimiter,
 body("username").trim().isLength({ min: 3, max: 20 }).withMessage("Username must be 3-20 characters.").escape(),
 body("password").isLength({ min: 8 }).withMessage("Password must be at least 8 characters long."),
 async (req, res) => {
@@ -41,7 +37,7 @@ async (req, res) => {
     return res.status(400).send(
         `<h1>Registration Error</h1>
         <pre>${JSON.stringify(errors.array(), null, 2)}</pre>
-        <a href="/register">Back</a>`
+        <a href="/auth/register">Back</a>`
     );
     }
 
@@ -64,7 +60,7 @@ async (req, res) => {
                 .send(
                 `<h1>Registration Error</h1>
                 <p>Username already taken.</p>
-                <a href="/register">Back</a>`
+                <a href="/auth/register">Back</a>`
                 );
             }
             console.error("DB insert error:", err);
@@ -86,7 +82,7 @@ async (req, res) => {
 
 
 // /login post
-router.post("/login", authLimiter,
+router.post("/auth/login", authLimiter,
 body("username").trim().escape(),
 body("password").isLength({ min: 1 }).withMessage("Password required."),
 (req, res) => {
@@ -95,7 +91,7 @@ body("password").isLength({ min: 1 }).withMessage("Password required."),
     return res.status(400).send(
         `<h1>Login Error</h1>
         <pre>${JSON.stringify(errors.array(), null, 2)}</pre>
-        <a href="/login">Back</a>`
+        <a href="/auth/login">Back</a>`
     );
     }
 
@@ -117,11 +113,11 @@ body("password").isLength({ min: 1 }).withMessage("Password required."),
             .send(
             `<h1>Unauthorized</h1>
             <p>Invalid username or password.</p>
-            <a href="/login">Back</a>`
+            <a href="/auth/login">Back</a>`
             );
         }
 
-        // Compare hash
+        // compare hash
         const ok = await bcrypt.compare(password, row.password_hash);
         if (!ok) {
         return res
@@ -129,7 +125,7 @@ body("password").isLength({ min: 1 }).withMessage("Password required."),
             .send(
             `<h1>Unauthorized</h1>
             <p>Invalid username or password.</p>
-            <a href="/login">Back</a>`
+            <a href="/auth/login">Back</a>`
             );
         }
 
@@ -143,10 +139,10 @@ body("password").isLength({ min: 1 }).withMessage("Password required."),
 }
 );
 
-// POST /logout
+// /logout post
 router.post("/logout", (req, res) => {
     req.session.destroy(() => {
-    res.redirect("/login");
+    res.redirect("/auth/login");
 });
 });
 
