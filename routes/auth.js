@@ -110,7 +110,9 @@ router.post(
 
         if (!row) {
           return res.status(401).send(
-            `<h1>Unauthorized</h1>
+            `<!DOCTYPE html>
+            <link rel="stylesheet" href="/style.css" />
+              <h1>Unauthorized</h1>
               <p>Invalid username or password.</p>
               <a href="/auth/login">Back</a>`,
           );
@@ -119,7 +121,9 @@ router.post(
         const ok = await bcrypt.compare(password, row.password_hash);
         if (!ok) {
           return res.status(401).send(
-            `<h1>Unauthorized</h1>
+            `<!DOCTYPE html>
+            <link rel="stylesheet" href="/style.css" />
+              <h1>Unauthorized</h1>
               <p>Invalid username or password.</p>
               <a href="/auth/login">Back</a>`,
           );
