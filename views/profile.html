@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Your Profile</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <div class="profile-container">
+        <h1>Your Profile</h1>
+        <p>Logged in as <strong>{{username}}</strong></p>
+
+        <div class="avatar-section">
+            {{avatarSection}}
+        </div>
+
+        <form action="/profile" method="POST" class="profile-form">
+            <label for="display_name">Display name</label>
+            <input id="display_name" name="display_name" value="{{display_name}}" required />
+
+            <label for="sport">Your sport / interest</label>
+            <input id="sport" name="sport" value="{{sport}}" placeholder="football, padel, basketball..." />
+
+            <label for="avatar_url">Avatar URL (direct image link)</label>
+            <input id="avatar_url" name="avatar_url" value="{{avatar_url}}" placeholder="https://example.com/pfp.jpg" />
+
+            <button type="submit">Save profile</button>
+        </form>
+
+        <p><a href="/dashboard">← Back to dashboard</a></p>
+    </div>
+</body>
+
+</html>

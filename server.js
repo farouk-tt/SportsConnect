@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -8,12 +7,14 @@ const path = require("path");
 const fs = require("fs");
 
 const authRoutes = require("./routes/auth");
+const profileRoutes = require("./profile");
 const authRequired = require("./middleware/authRequired");
 const db = require("./db");
 
 const app = express();
-app.use(express.static(path.join(__dirname, "public")));
 
+// static files
+app.use(express.static(path.join(__dirname, "public")));
 
 // security headers
 app.use(
@@ -29,14 +30,11 @@ app.use(
   })
 );
 
-// serve static files from /public
-app.use(express.static(path.join(__dirname, "public")));
-
 // parse bodies
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// sessions
+// session middleware
 app.use(
   session({
     name: "sid",
@@ -46,14 +44,15 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: true ,
+      secure: false, // change to true when not localhost
       maxAge: 1000 * 60 * 60 * 2,
     },
   })
 );
 
-// auth routes
+// routes
 app.use("/auth", authRoutes);
+app.use(profileRoutes);
 
 // dashboard (protected)
 app.get("/dashboard", authRequired, (req, res) => {

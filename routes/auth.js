@@ -133,6 +133,8 @@ router.post(
         req.session.userId = row.id;
         req.session.username = username;
 
+
+        console.log("Logged in user -> session.userId =", req.session.userId);
         return res.redirect("/dashboard");
       },
     );
