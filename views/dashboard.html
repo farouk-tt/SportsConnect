@@ -9,6 +9,13 @@
         <h1>Dashboard</h1>
 
         <p>Welcome, <span id="username"></span> 👋</p>
+            <form action="/activities" method="POST">
+                <input name="title" placeholder="Game title" required />
+                <input name="sport" placeholder="Sport" required />
+                <input name="location" placeholder="Location" required />
+                <input name="time" placeholder="Time (e.g. Sat 18:00)" required />
+                <button type="submit">Create Activity</button>
+            </form>
 
         <form action="/logout" method="POST">
             <button type="submit">Log out</button>

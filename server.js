@@ -54,31 +54,19 @@ app.use(
 
 // routes
 app.use("/auth", authRoutes);
+console.debug("/auth route loaded");
 app.use(profileRoutes);
+console.debug("/profile route loaded");
 app.use(activityRoutes);
+console.debug("/activities route loaded");
 
 // dashboard (protected)
 app.get("/dashboard", authRequired, (req, res) => {
   const username = req.session.username || "Unknown";
 
-  res.send(`
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="utf-8" />
-        <title>Dashboard</title>
-        <link rel="stylesheet" href="/style.css" />
-      </head>
-      <body>
-        <h1>Dashboard</h1>
-        <p>Welcome, ${username.replace(/</g, "&lt;")} 👋</p>
+  // replace the whole res.send(`...`) block with
+  res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
 
-        <form action="/auth/logout" method="POST">
-          <button type="submit">Log out</button>
-        </form>
-      </body>
-    </html>
-  `);
   console.log("dashboard loaded");
 });
 
