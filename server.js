@@ -9,6 +9,7 @@ const fs = require("fs");
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./profile");
 const authRequired = require("./middleware/authRequired");
+const activityRoutes = require("./activities");
 const db = require("./db");
 
 const app = express();
@@ -29,6 +30,7 @@ app.use(
     },
   })
 );
+console.debug("helmet loaded");
 
 // parse bodies
 app.use(express.urlencoded({ extended: true }));
@@ -38,7 +40,7 @@ app.use(express.json());
 app.use(
   session({
     name: "sid",
-    secret: process.env.SESSION_SECRET || "dev_secret_change_this",
+    secret: process.env.SESSION_SECRET || "nb845guh95892y9q-de8whu",
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -53,6 +55,7 @@ app.use(
 // routes
 app.use("/auth", authRoutes);
 app.use(profileRoutes);
+app.use(activityRoutes);
 
 // dashboard (protected)
 app.get("/dashboard", authRequired, (req, res) => {
@@ -76,6 +79,7 @@ app.get("/dashboard", authRequired, (req, res) => {
       </body>
     </html>
   `);
+  console.log("dashboard loaded");
 });
 
 // root redirect
