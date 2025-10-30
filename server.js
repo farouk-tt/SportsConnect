@@ -10,6 +10,7 @@ const authRoutes = require("./routes/auth");
 const profileRoutes = require("./profile");
 const authRequired = require("./middleware/authRequired");
 const activityRoutes = require("./activities");
+const inviteRoutes = require("./invites");
 const db = require("./db");
 
 const app = express();
@@ -56,6 +57,7 @@ app.use(
 app.use("/auth", authRoutes);
 app.use(profileRoutes);
 app.use(activityRoutes);
+app.use(inviteRoutes);
 
 // dashboard (protected)
 app.get("/dashboard", authRequired, (req, res) => {

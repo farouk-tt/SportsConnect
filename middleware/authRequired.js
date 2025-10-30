@@ -4,7 +4,7 @@ function authRequired(req, res, next) {
     return next();
   }
 
-  // Not logged in
+  // not logged in
   return res.status(401).send(`
     <h1>401 Unauthorized</h1>
     <p>You must be logged in to view this page.</p>

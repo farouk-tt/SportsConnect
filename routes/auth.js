@@ -50,7 +50,7 @@ router.post(
       // hash password
       const password_hash = await bcrypt.hash(password, 12);
 
-      // insert into DB
+      // insert into db
       db.run(
         "INSERT INTO users (username, password_hash) VALUES (?, ?)",
         [username, password_hash],
@@ -129,7 +129,7 @@ router.post(
           );
         }
 
-        // success -> set session
+        // if succes start ses
         req.session.userId = row.id;
         req.session.username = username;
 

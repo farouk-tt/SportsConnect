@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Upcoming Games & Activities</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <main class="activities-page">
+        <header>
+            <h1>Upcoming Games</h1>
+            <p><a href="/dashboard">← Back to dashboard</a></p>
+        </header>
+
+        <section class="activities-list">
+            {{activitiesList}}
+        </section>
+
+        <section class="activity-create">
+            <h2>Create a new activity</h2>
+            <form action="/activities" method="POST" class="activity-form">
+                <label for="title">Title</label>
+                <input id="title" name="title" required placeholder="5v5 Football @ Strijp" />
+
+                <label for="sport">Sport</label>
+                <input id="sport" name="sport" required placeholder="football / padel / basketball" />
+
+                <label for="location">Location</label>
+                <input id="location" name="location" required placeholder="Eindhoven Court B / gym hall / etc." />
+
+                <label for="time">Time</label>
+                <input id="time" name="time" required placeholder="Sat 18:00" />
+
+                <button type="submit">Post Activity</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

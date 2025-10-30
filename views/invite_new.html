@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>New Invite</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <main class="invite-new">
+        <h1>Invite someone to this activity</h1>
+        <form action="/invites" method="POST">
+            <input type="hidden" name="activity_id" value="{{activity_id}}" />
+            <label for="to_user">Recipient username</label>
+            <input id="to_user" name="to_user" required placeholder="friend_username" />
+            <button type="submit">Send Invite</button>
+        </form>
+        <p><a href="/activities">← Back to activities</a></p>
+    </main>
+</body>
+
+</html>
