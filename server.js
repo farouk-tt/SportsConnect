@@ -62,25 +62,18 @@ app.use(inviteRoutes);
 // dashboard (protected)
 app.get("/dashboard", authRequired, (req, res) => {
   const username = req.session.username || "Unknown";
-
-  res.send(`
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="utf-8" />
-        <title>Dashboard</title>
-        <link rel="stylesheet" href="/style.css" />
-      </head>
-      <body>
-        <h1>Dashboard</h1>
-        <p>Welcome, ${username.replace(/</g, "&lt;")} 👋</p>
-
-        <form action="/auth/logout" method="POST">
-          <button type="submit">Log out</button>
-        </form>
-      </body>
-    </html>
-  `);
+  
+  // Read the dashboard.html template
+  const templatePath = path.join(__dirname, "views", "dashboard.html");
+  let template = fs.readFileSync(templatePath, "utf8");
+  
+  // Replace the placeholder with the actual username
+  template = template.replace(
+    '<span id="username"></span>',
+    `<span id="username">${username.replace(/</g, "&lt;")}</span>`
+  );
+  
+  res.send(template);
   console.log("dashboard loaded");
 });
 
